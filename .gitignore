@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+output/.geocode_cache.json
+output/*.xlsx
+output/harita.html
