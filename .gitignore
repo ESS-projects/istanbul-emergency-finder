@@ -6,3 +6,4 @@ __pycache__/
 output/.geocode_cache.json
 output/*.xlsx
 output/harita.html
+.idea/
