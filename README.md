@@ -12,9 +12,9 @@ Collects every **hospital, police station and fire station in Istanbul** into a 
 |---|---|---|---|
 | Fire stations | [itfaiye.ibb.gov.tr](https://itfaiye.ibb.gov.tr/tr/istasyonlar.html) | Web scraping with Selenium | 136 |
 | Hospitals | [İBB Open Data Portal](https://data.ibb.gov.tr/dataset/istanbul-saglik-kurum-ve-kuruluslari-verisi) | Dataset download (CKAN API) | 438 |
-| Police stations | [OpenStreetMap](https://www.openstreetmap.org) | Overpass API | 139 |
+| Police stations | [OpenStreetMap](https://www.openstreetmap.org) | Overpass API | ~140 |
 
-<sub>*Counts from the latest run (November 2026).</sub>
+<sub>*Counts from November 2026. OpenStreetMap data changes over time, so the police count varies slightly between runs.</sub>
 
 Every record has the same columns: `Ad, Tür, İlçe, Adres, Telefon, Enlem, Boylam, Kaynak`.
 Fire stations have no coordinates in the source, so they are geocoded with Nominatim when the map is generated. Results are cached.
@@ -24,11 +24,13 @@ Fire stations have no coordinates in the source, so they are geocoded with Nomin
 ```bash
 git clone https://github.com/ESS-projects/istanbul-emergency-finder.git
 cd istanbul-emergency-finder
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
 Google Chrome must be installed for the fire station scraper. Selenium downloads the matching driver automatically.
+Chrome runs in the background. Add `--show-browser` to `fire_stations.py` to watch it.
 
 ### Run everything
 
